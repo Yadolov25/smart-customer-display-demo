@@ -3,275 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smart-дисплей покупателя — прозрачный экран 128×64</title>
-  <meta name="description" content="Прозрачный Smart-дисплей покупателя 128×64: сигнальная лампа, чек и реклама на трёх независимых портах. Эмулятор ESPLED Studio." />
+  <title>Smart Display</title>
+  <meta name="description" content="Smart Display — дисплей покупателя 128×64" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@400;600&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&family=Press+Start+2P&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 </head>
-<body>
+<body data-title-key="titleOverview" data-meta-key="descOverview">
   <header class="nav">
-    <a class="brand" href="#top"><span class="brand-mark"></span>Smart Display</a>
-    <nav class="nav-links">
-      <a href="#modes" data-i18n="navModes">3 режима</a>
-      <a href="#demo" data-i18n="navDemo">Демо</a>
-      <a href="#studio" data-i18n="navStudio">ESPLED Studio</a>
-      <a href="#ports" data-i18n="navPorts">Порты</a>
+        <a class="brand" href="index.html">
+      <img class="dkp-logo" src="assets/media/dkp-logo.png" alt="DKP" />
+      <span class="brand-name">Smart Display</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="index.html" class="active" data-i18n="navOverview">Об устройстве</a>
+      <a href="hardware.html" data-i18n="navHardware">Аппаратное исполнение</a>
+      <a href="demo.html" data-i18n="navDemo">Демо</a>
+      <a href="studio.html" data-i18n="navEditor">Графический редактор</a>
     </nav>
+    <a class="nav-mail" href="mailto:it@datakrat.ru">it@datakrat.ru</a>
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-lang="ru">RU</button>
       <button type="button" data-lang="en">EN</button>
     </div>
-    <a class="nav-cta" href="#demo" data-i18n="navLive">Живой экран</a>
+    <a class="nav-cta" href="demo.html" data-i18n="navLive">Живой экран</a>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <p class="eyebrow" data-i18n="heroEyebrow">Концепт универсального устройства · 128×64 · 3× RS-232</p>
-      <h1 data-i18n="heroTitle">Прозрачный Smart-дисплей покупателя</h1>
-      <p class="lede" data-i18n="heroLede">
-        Стеклянная матрица Glass LCD/OLED на кассе. Один контроллер эмулирует три независимых порта:
-        сигнальная лампа, дисплей чека и рекламный плеер — без конфликта прерываний.
-      </p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#demo" data-i18n="heroCta">Смотреть сквозь экран</a>
-        <a class="btn ghost" href="#studio" data-i18n="heroEditor">Графический редактор</a>
+    <section class="page-hero overview-hero">
+      <div class="page-hero-copy">
+        <p class="eyebrow" data-i18n="mainEyebrow">Point of Success · 128 × 64 · 3 в 1</p>
+        <h1 class="hero-rainbow" data-i18n="mainTitle">Smart Display</h1>
+        <figure class="hero-visual">
+          <img src="assets/media/display-prototype.png" alt="Smart Display — прозрачный дисплей на подставке" />
+          <figcaption data-i18n="heroCaption">Smart Display: прозрачная матрица 128 × 64 на кассе</figcaption>
+        </figure>
+        <p class="hero-subtitle" data-i18n="mainSubtitle">Дисплей покупателя у кассы</p>
+        <p class="lede" data-i18n="mainLede">Smart Display — это дисплей покупателя для отображения информации в торговом зале у касс. Прозрачная матрица 128 × 64 совмещает три функции: сигнальную лампу, двухстрочный дисплей покупателя и рекламный экран.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="demo.html" data-i18n="mainCtaDemo">Смотреть демо</a>
+          <a class="btn ghost" href="hardware.html" data-i18n="mainCtaHardware">Аппаратное исполнение</a>
+        </div>
       </div>
-      <ul class="hero-specs">
-        <li><span data-i18n="specMatrix">Матрица</span> <span data-i18n="specMatrixVal">128 × 64 transparent</span></li>
-        <li><span data-i18n="specMcu">MCU</span> STM32 USB CDC-ACM</li>
-        <li><span data-i18n="specPorts">Порты</span> <span data-i18n="specPortsVal">COM1 лампа · COM2 чек · COM3 реклама</span></li>
-        <li><span data-i18n="specSoft">ПО</span> ESPLED Studio</li>
-      </ul>
     </section>
 
-    <section id="modes" class="section">
+    <section class="section tight">
+      <div class="spec-strip">
+        <div class="spec-item"><span data-i18n="mainSpecResolution">Разрешение</span><strong data-i18n="mainSpecResolutionVal">128 × 64</strong></div>
+        <div class="spec-item"><span data-i18n="mainSpecFunctions">Функции</span><strong data-i18n="mainSpecFunctionsVal">3 в 1</strong></div>
+        <div class="spec-item"><span data-i18n="mainSpecProtocols">Протоколы</span><strong data-i18n="mainSpecProtocolsVal">Epson VFD · JSON</strong></div>
+        <div class="spec-item"><span data-i18n="mainSpecContent">Контент</span><strong data-i18n="mainSpecContentVal">Видео и изображения</strong></div>
+      </div>
+    </section>
+
+    <section class="section functions-section">
       <div class="section-head">
-        <h2 data-i18n="modesTitle">Три режима на одной матрице</h2>
-        <p data-i18n="modesLede">Кассовое ПО обращается к каналам параллельно. Картинка собирается на прозрачном стекле.</p>
-      </div>
-      <div class="mode-grid">
-        <article class="card">
-          <span class="port-tag" data-i18n="portN1">Порт 1</span>
-          <h3 data-i18n="port1Title">Сигнальная лампа</h3>
-          <p data-i18n="port1Text">Экран полностью или заданной областью залит цветом. Красный — стоп, ошибка кассы, вызов администратора.</p>
-          <code>S2 RED_ON · S3 RED_BLINK · S0 OFF</code>
-        </article>
-        <article class="card">
-          <span class="port-tag pos" data-i18n="portN2">Порт 2</span>
-          <h3 data-i18n="port2Title">Дисплей покупателя</h3>
-          <p data-i18n="port2Text">Две строки как на прототипе: наименование и количество, цена позиции и ИТОГО. JSON или ESC/POS.</p>
-          <code>Кефир 3.2% 1л.п    x1<br>=222,00      ИТОГО:222,01</code>
-        </article>
-        <article class="card">
-          <span class="port-tag ads" data-i18n="portN3">Порт 3</span>
-          <h3 data-i18n="port3Title">Рекламный экран</h3>
-          <p data-i18n="port3Text">Промо из Flash: баннер, бегущая строка. Старт и стоп в простое кассы.</p>
-          <code>SHOW_SLIDE:bananas · START_IDLE</code>
-        </article>
-      </div>
-    </section>
-
-    <section id="demo" class="section demo-section">
-      <div class="section-head">
-        <h2 data-i18n="demoTitle">Вид со стороны покупателя</h2>
-        <p data-i18n="demoLede">Незажжённые пиксели не рисуются — сквозь стекло видна плата. Горят только точки матрицы.</p>
+        <h2 data-i18n="mainFunctionsTitle">Один экран — три функции</h2>
+        <p data-i18n="mainFunctionsLede">Smart Display объединяет сигнальную лампу, дисплей покупателя и рекламный экран. Функции работают на одной матрице и имеют разные приоритеты.</p>
       </div>
 
-      <div class="store-stage">
-        <div class="store-bg" aria-hidden="true">
-          <div class="pcb"></div>
-          <div class="wire"></div>
-        </div>
-        <p class="stage-label" data-i18n="stageLabel">Прикассовая зона · прозрачная матрица</p>
-
-        <div class="device">
-          <div class="glass">
-            <canvas id="led" width="128" height="32" aria-label="Transparent display 128 by 32"></canvas>
-            <div class="glass-shine"></div>
-          </div>
-          <div class="hinges"><i></i><i></i></div>
-          <div class="base">
-            <span>STM32 · USB CDC ×3</span>
-            <span>GLASS OLED 128×64</span>
-          </div>
-        </div>
-        <div class="counter"></div>
-      </div>
-
-      <div class="port-status" id="portStatus"></div>
-
-      <div class="control-dock">
-        <div class="dock-tabs">
-          <button class="dock-tab active" data-panel="com1" data-i18n="tabLamp">COM1 · Лампа</button>
-          <button class="dock-tab" data-panel="com2" data-i18n="tabPos">COM2 · Чек</button>
-          <button class="dock-tab" data-panel="com3" data-i18n="tabAds">COM3 · Реклама</button>
-          <button class="dock-tab" data-panel="cli" data-i18n="tabProto">Протокол</button>
-        </div>
-
-        <div class="dock-panel active" id="panel-com1">
-          <p class="panel-note" data-i18n="lampNote">Текстово-бинарный протокол порта 1. Заливка перекрывает чек и рекламу в выбранной области.</p>
-          <div class="lamp-row">
-            <button class="lamp-cmd red" data-cmd="S2">S2 / RED_ON<span data-i18n="lampStop">стоп / ошибка</span></button>
-            <button class="lamp-cmd red" data-cmd="S3">S3 / RED_BLINK<span data-i18n="lampCall">вызов старшего</span></button>
-            <button class="lamp-cmd yellow" data-cmd="Y1">YELLOW_ON<span data-i18n="lampAttn">внимание</span></button>
-            <button class="lamp-cmd green" data-cmd="G1">GREEN_ON<span data-i18n="lampFree">касса свободна</span></button>
-            <button class="lamp-cmd" data-cmd="S0">S0 / OFF<span data-i18n="lampIdle">дежурный режим</span></button>
-          </div>
-          <label class="check"><input type="checkbox" id="lampFull" checked /> <span data-i18n="fullScreen">Весь экран</span></label>
-          <div class="xywh" id="lampGeom">
-            <label>X <input type="number" id="lx" value="16" min="0" max="127" /></label>
-            <label>Y <input type="number" id="ly" value="8" min="0" max="31" /></label>
-            <label>W <input type="number" id="lw" value="64" min="1" max="128" /></label>
-            <label>H <input type="number" id="lh" value="16" min="1" max="32" /></label>
-          </div>
-        </div>
-
-        <div class="dock-panel" id="panel-com2">
-          <div class="pos-split">
-            <div>
-              <p class="panel-note" data-i18n="posNote">JSON-пакет чека. Сканирование товара останавливает рекламу (STOP_IDLE).</p>
-              <div class="ticket" id="ticket"></div>
-              <div class="row-btns">
-                <button class="btn ghost" id="addItem" data-i18n="addItem">+ товар</button>
-                <button class="btn ghost" id="clrPos">CLR</button>
-                <button class="btn primary" id="sendPos" data-i18n="sendJson">Отправить JSON</button>
-              </div>
-            </div>
-            <pre class="json" id="posJson"></pre>
-          </div>
-        </div>
-
-        <div class="dock-panel" id="panel-com3">
-          <p class="panel-note" data-i18n="adsNote">Медиа-плеер простоя. Баннеры и бегущая строка хранятся во Flash.</p>
-          <div class="row-btns">
-            <button class="btn primary" data-ad="SHOW_SLIDE:bananas">SHOW_SLIDE:bananas</button>
-            <button class="btn ghost" data-ad="START_IDLE">START_IDLE</button>
-            <button class="btn ghost" data-ad="STOP_IDLE">STOP_IDLE</button>
-          </div>
-          <label class="field"><span data-i18n="ticker">Бегущая строка</span>
-            <input id="tickerInput" value="АКЦИЯ ДНЯ! Бананы 69,90 ₽ вместо 99,90 ₽ · " />
-          </label>
-        </div>
-
-        <div class="dock-panel" id="panel-cli">
-          <div class="terminal">
-            <div class="term-head"><span>usb-cdc · COM1/2/3 · 115200 8N1</span></div>
-            <div class="term-log" id="termLog"></div>
-            <form class="term-input" id="cliForm">
-              <select id="cliPort">
-                <option value="1">COM1</option>
-                <option value="2">COM2</option>
-                <option value="3">COM3</option>
-              </select>
-              <input id="cliInput" autocomplete="off" spellcheck="false" placeholder="S2" />
-              <button class="btn tiny" type="submit">Enter</button>
-            </form>
-          </div>
-        </div>
-      </div>
-      <button class="btn primary full play" id="playDemo" data-i18n="playDemo">Проиграть сценарий кассы</button>
-    </section>
-
-    <section id="studio" class="section">
-      <div class="section-head">
-        <h2 data-i18n="studioTitle">ESPLED Studio</h2>
-        <p data-i18n="studioLede">Эмулятор ESPLED-Studio.exe: проект 128×64, слои, POS-терминал, программа рекламы и тест лампы.</p>
-      </div>
-
-      <div class="studio">
-        <div class="studio-title">
-          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span data-i18n="studioWin">ESPLED Studio Lite · Project1.espled</span>
-          <span id="studioWinSize">128 × 64</span>
-        </div>
-        <div class="studio-tabs" id="studioTabs">
-          <button data-stab="home" data-i18n="home">Главная</button>
-          <button data-stab="device" data-i18n="device">Устройство</button>
-          <button class="on" data-stab="pos" data-i18n="posTab">POS-терминал</button>
-          <button data-stab="prog" data-i18n="program">Программа</button>
-          <button data-stab="test" data-i18n="screenTest">Тест экрана</button>
-        </div>
-
-        <div class="studio-ribbon" id="studioRibbon"></div>
-
-        <div class="studio-body">
-          <aside class="studio-tree">
-            <p data-i18n="studioTree">Экран</p>
-            <ul id="tree"></ul>
-          </aside>
-          <div class="studio-canvas-wrap">
-            <div class="studio-crumb" id="studioCrumb">Экран-128x64 / POS-терминал</div>
-            <div class="studio-preview">
-              <canvas id="studioLed" width="128" height="64"></canvas>
-              <span class="res" id="studioRes">128 × 64</span>
-            </div>
-          </div>
-          <aside class="studio-props" id="studioProps"></aside>
-        </div>
-        <div class="studio-foot" id="studioFoot"></div>
-      </div>
-    </section>
-
-    <section id="ports" class="section">
-      <div class="section-head">
-        <h2 data-i18n="portsTitle">Протоколы трёх портов</h2>
-        <p data-i18n="portsLede">Один кабель USB. Контроллер поднимает три виртуальных COM для кассового ПО.</p>
-      </div>
-      <div class="proto-grid">
-        <article class="card">
-          <h3 data-i18n="protoLamp">Порт 1 · лампа</h3>
-          <pre>S2 / RED_ON     solid red
-S3 / RED_BLINK  supervisor call
-S0 / OFF        clear signal</pre>
-        </article>
-        <article class="card">
-          <h3 data-i18n="protoPos">Порт 2 · чек</h3>
-          <pre>JSON  item lines, qty, sum, total
-ESC/POS  CLR, cursor
-Override font / align from POS</pre>
-        </article>
-        <article class="card">
-          <h3 data-i18n="protoAds">Порт 3 · реклама</h3>
-          <pre>SHOW_SLIDE:ID   banner from Flash
-START_IDLE      till idle
-STOP_IDLE       scan start</pre>
-        </article>
-      </div>
-    </section>
-
-    <section class="section hw">
-      <div class="hw-grid">
-        <div>
-          <h2 data-i18n="hwTitle">Конструкция</h2>
-          <ul class="hw-list">
-            <li data-i18n="hw1"><strong>Прозрачная матрица</strong> Glass LCD/OLED на компактной подставке в прикассовой зоне.</li>
-            <li data-i18n="hw2"><strong>Контроллер 3-в-1</strong> STM32, USB CDC-ACM, три виртуальных порта.</li>
-            <li data-i18n="hw3"><strong>Независимость каналов</strong> лампа, чек и реклама параллельно.</li>
-            <li data-i18n="hw4"><strong>Flash</strong> шрифты, растры и сценарии в памяти дисплея.</li>
-            <li data-i18n="hw5"><strong>Один кабель USB</strong> питание и данные, без трёх БП.</li>
+      <article class="feature-row" id="signal">
+        <div class="feature-copy">
+          <p class="feature-num">01</p>
+          <h2 data-i18n="signalTitle">Сигнальная лампа</h2>
+          <p data-i18n="signalText">Дисплей может отображать сигнальные цвета: красный, жёлтый, синий и зелёный. Сигнал информирует персонал о ситуации на кассе и может служить вызовом администратора.</p>
+          <ul class="feature-list">
+            <li data-i18n="signalBullet1">Заливка всего экрана или заданной области</li>
+            <li data-i18n="signalBullet2">Мигающий режим с настраиваемой частотой</li>
+            <li data-i18n="signalBullet3">Высший приоритет — прерывает все другие сценарии</li>
           </ul>
         </div>
-        <figure>
-          <img src="assets/media/prototype.png" alt="Prototype two-line dotted receipt" />
-          <figcaption data-i18n="hwCap">Живой прототип: две строки, белые точки, лёгкое розовое свечение.</figcaption>
+        <figure class="feature-media dark-media">
+          <img src="assets/media/display-signal.png" alt="Дисплей с красной сигнальной полосой в верхней части" />
+          <figcaption data-i18n="signalCaption">Пример: красная сигнальная полоса в верхней 1/10 части экрана</figcaption>
         </figure>
+      </article>
+
+      <article class="feature-row reverse" id="customer">
+        <div class="feature-copy">
+          <p class="feature-num">02</p>
+          <h2 data-i18n="customerTitle">Дисплей покупателя</h2>
+          <p data-i18n="customerText">Встроенный эмулятор двухстрочного VFD-дисплея покупателя. Большинство таких дисплеев работают по протоколу Epson, поэтому кассовое ПО может использовать знакомый интерфейс.</p>
+          <ul class="feature-list">
+            <li data-i18n="customerBullet1">Две строки по 20 символов по протоколу Epson</li>
+            <li data-i18n="customerBullet2">Собственный JSON-протокол: текст в несколько строк и картинки</li>
+            <li data-i18n="customerBullet3">Область вывода задаётся в графическом редакторе и может занимать часть экрана</li>
+          </ul>
+        </div>
+        <figure class="feature-media photo-media">
+          <img src="assets/media/display-epson.png" alt="Прототип дисплея с информацией о покупке" />
+          <figcaption data-i18n="customerCaption">Живой прототип: две строки с товаром, ценой и итогом</figcaption>
+        </figure>
+      </article>
+
+      <article class="feature-row" id="ads">
+        <div class="feature-copy">
+          <p class="feature-num">03</p>
+          <h2 data-i18n="adsTitle">Рекламный экран</h2>
+          <p data-i18n="adsText">Рекламный контент выводится по заданному сценарию. Изображения и видео можно размещать одновременно в разных областях экрана.</p>
+          <ul class="feature-list">
+            <li data-i18n="adsBullet1">Видео: MP4, AVI, MKV, MOV, WEBM</li>
+            <li data-i18n="adsBullet2">Изображения: PNG, JPG, JPEG, BMP, GIF</li>
+            <li data-i18n="adsBullet3">Несколько материалов в одной области чередуются по сценарию</li>
+            <li data-i18n="adsBullet4">Горизонтальный и вертикальный текст</li>
+            <li data-i18n="adsBullet5">Прерывается командами Epson и сигнальной лампой, возобновляется в простое</li>
+          </ul>
+        </div>
+        <figure class="feature-media light-media">
+          <img src="assets/media/display-ad.png" alt="Пример рекламного изображения на Smart Display" />
+          <figcaption data-i18n="adsCaption">Пример оформления рекламного экрана</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section class="section priority-section">
+      <div class="section-head">
+        <h2 data-i18n="priorityTitle">Приоритеты сценариев</h2>
+        <p data-i18n="priorityLede">Сигнальная лампа имеет наивысший приоритет. Команды Epson и JSON прерывают рекламу, а после простоя рекламный сценарий возобновляется автоматически.</p>
+      </div>
+      <div class="priority-flow">
+        <div class="priority-card lamp-priority">
+          <span class="priority-num">1</span>
+          <div>
+            <h3 data-i18n="priorityLamp">Сигнальная лампа</h3>
+            <p data-i18n="priorityLampSub">высший приоритет</p>
+          </div>
+        </div>
+        <div class="priority-arrow" aria-hidden="true">→</div>
+        <div class="priority-card">
+          <span class="priority-num">2</span>
+          <div>
+            <h3 data-i18n="priorityReceipt">Epson / JSON</h3>
+            <p data-i18n="priorityReceiptSub">чек и данные покупателя</p>
+          </div>
+        </div>
+        <div class="priority-arrow" aria-hidden="true">→</div>
+        <div class="priority-card ads-priority">
+          <span class="priority-num">3</span>
+          <div>
+            <h3 data-i18n="priorityAds">Реклама</h3>
+            <p data-i18n="priorityAdsSub">возобновляется в простое</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section next-section">
+      <div class="section-head">
+        <h2 data-i18n="nextTitle">Изучите устройство подробнее</h2>
+      </div>
+      <div class="next-grid">
+        <a class="next-card" href="hardware.html">
+          <span class="next-tag">02</span>
+          <h3 data-i18n="nextHardwareTitle">Аппаратное исполнение</h3>
+          <p data-i18n="nextHardwareText">Прозрачная матрица, контроллер ESP32-S3, плата и интерфейсы подключения.</p>
+          <span class="next-open" data-i18n="nextOpen">Открыть</span>
+        </a>
+        <a class="next-card" href="demo.html">
+          <span class="next-tag">03</span>
+          <h3 data-i18n="nextDemoTitle">Демо функционала</h3>
+          <p data-i18n="nextDemoText">Попробуйте лампу, чек, рекламу и USB-терминал в интерактивном эмуляторе.</p>
+          <span class="next-open" data-i18n="nextOpen">Открыть</span>
+        </a>
+        <a class="next-card" href="studio.html">
+          <span class="next-tag">04</span>
+          <h3 data-i18n="nextStudioTitle">Графический редактор</h3>
+          <p data-i18n="nextStudioText">ESPLED Studio Lite: слои, POS-терминал, рекламные программы и тест экрана.</p>
+          <span class="next-open" data-i18n="nextOpen">Открыть</span>
+        </a>
       </div>
     </section>
   </main>
-
   <footer class="footer">
-    <div>
-      <strong data-i18n="footerName">Smart-дисплей покупателя</strong>
-      <p data-i18n="footerText">Интерактивный макет: прозрачный экран и эмулятор ESPLED Studio Lite.</p>
+    <div class="footer-brand">
+      <img class="footer-logo" src="assets/media/dkp-logo-dark.png" alt="DKP" />
+      <div>
+        <strong data-i18n="footerName">Smart-дисплей покупателя</strong>
+        <p data-i18n="footerText">Интерактивный макет: прозрачный экран и эмулятор ESPLED Studio Lite.</p>
+      </div>
     </div>
-    <p class="muted" data-i18n="footerNote">Демонстрация · не прошивка контроллера</p>
+    <div class="footer-side">
+      <a class="footer-mail" href="mailto:it@datakrat.ru">it@datakrat.ru</a>
+      <p class="muted" data-i18n="footerNote">Демонстрация · не прошивка контроллера</p>
+    </div>
   </footer>
-
-  <script src="assets/font5x7.js"></script>
   <script src="assets/i18n.js"></script>
-  <script src="assets/studio.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

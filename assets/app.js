@@ -1,11 +1,11 @@
 const COLS = 128;
-const ROWS = 32;
-const LED_W = [255, 252, 255];
-const LED_G = [70, 255, 110];
-const LED_R = [255, 36, 36];
-const LED_Y = [255, 210, 0];
-const LINE1_Y = 8;
-const LINE2_Y = 19;
+const ROWS = 64;
+const LED_W = [12, 12, 12];
+const LED_G = [0, 115, 52];
+const LED_R = [196, 24, 30];
+const LED_Y = [170, 95, 0];
+const LINE1_Y = 24;
+const LINE2_Y = 36;
 const LINE_X = 4;
 
 const CATALOG_IDS = [
@@ -25,7 +25,7 @@ function catalogEntry(id) {
 
 const state = {
   idle: false,
-  lamp: { color: null, blink: false, full: true, x: 16, y: 8, w: 64, h: 16 },
+  lamp: { color: null, blink: false, full: true, x: 16, y: 16, w: 64, h: 32 },
   items: [{ id: "kefir", name: "Кефир 3.2% 1л.п", qty: 1, sum: 222 }],
   ads: {
     slide: "bananas",
@@ -173,7 +173,7 @@ function renderGlass(canvas) {
   ctx.clearRect(0, 0, cw, ch);
   const cellW = cw / COLS;
   const cellH = ch / ROWS;
-  const r = Math.min(cellW, cellH) * 0.36;
+  const r = Math.min(cellW, cellH) * 0.5;
   const TAU = Math.PI * 2;
 
   const lit = [];
@@ -196,8 +196,10 @@ function renderGlass(canvas) {
     for (const p of lit) {
       const bloom = r * 2.6;
       const g = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, bloom);
-      g.addColorStop(0, "rgba(255,210,255,0.55)");
-      g.addColorStop(0.45, `rgba(${p.r},${p.g},${p.b},0.28)`);
+      const bright = Math.max(p.r, p.g, p.b);
+      const alpha = bright < 100 ? 0.12 : 0.35;
+      g.addColorStop(0, `rgba(${p.r},${p.g},${p.b},${alpha})`);
+      g.addColorStop(0.45, `rgba(${p.r},${p.g},${p.b},${alpha * 0.45})`);
       g.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = g;
       ctx.beginPath();
@@ -217,10 +219,12 @@ function renderGlass(canvas) {
 function log(line, cls = "out") {
   state.log.push({ t: new Date().toLocaleTimeString("ru-RU"), line, cls });
   if (state.log.length > 80) state.log.shift();
-  $("termLog").innerHTML = state.log
+  const el = $("termLog");
+  if (!el) return;
+  el.innerHTML = state.log
     .map((x) => `<div class="${x.cls}">${x.t}  ${escapeHtml(x.line)}</div>`)
     .join("");
-  $("termLog").scrollTop = $("termLog").scrollHeight;
+  el.scrollTop = el.scrollHeight;
 }
 
 function escapeHtml(s) {
@@ -233,7 +237,9 @@ function setPort(n, msg) {
 }
 
 function renderPorts() {
-  $("portStatus").innerHTML = `
+  const el = $("portStatus");
+  if (!el) return;
+  el.innerHTML = `
     <span>${t("com1Lamp")} <b>${state.ports[1]}</b></span>
     <span>${t("com2Receipt")} <b>${state.ports[2]}</b></span>
     <span>${t("com3Ads")} <b>${state.ports[3]}</b></span>
@@ -241,24 +247,31 @@ function renderPorts() {
 }
 
 function renderTicket() {
+  const ticket = $("ticket");
+  const jsonEl = $("posJson");
+  if (!ticket && !jsonEl) return;
   const it = lastItem();
   const total = state.items.length === 1 && it.sum === 222 ? 222.01 : totalSum();
-  $("ticket").innerHTML =
-    state.items
-      .map((i) => `<div class="ticket-row"><span>${i.name}</span><span>x${i.qty}</span></div>
-        <div class="ticket-row"><span>=${money(i.sum)}</span><span></span></div>`)
-      .join("") +
-    `<div class="ticket-row ticket-total"><span>${t("total")}</span><span>${money(total)}</span></div>
-     <p class="muted" style="margin:8px 0 0;font-size:11px">${t("twoLines")}</p>`;
-  $("posJson").textContent = JSON.stringify(
-    {
-      line1: padLine(it.name, "x" + it.qty),
-      line2: padLine("=" + money(it.sum), t("total") + ":" + money(total)),
-      total: Number(total.toFixed(2)),
-    },
-    null,
-    2
-  );
+  if (ticket) {
+    ticket.innerHTML =
+      state.items
+        .map((i) => `<div class="ticket-row"><span>${i.name}</span><span>x${i.qty}</span></div>
+          <div class="ticket-row"><span>=${money(i.sum)}</span><span></span></div>`)
+        .join("") +
+      `<div class="ticket-row ticket-total"><span>${t("total")}</span><span>${money(total)}</span></div>
+       <p class="muted" style="margin:8px 0 0;font-size:11px">${t("twoLines")}</p>`;
+  }
+  if (jsonEl) {
+    jsonEl.textContent = JSON.stringify(
+      {
+        line1: padLine(it.name, "x" + it.qty),
+        line2: padLine("=" + money(it.sum), t("total") + ":" + money(total)),
+        total: Number(total.toFixed(2)),
+      },
+      null,
+      2
+    );
+  }
 }
 
 function lampCmd(cmd) {
@@ -383,7 +396,7 @@ async function playDemo() {
   if (state.playing) return;
   state.playing = true;
   const btn = $("playDemo");
-  btn.disabled = true;
+  if (btn) btn.disabled = true;
   lampCmd("S0");
   adCmd("START_IDLE");
   await sleep(1600);
@@ -398,7 +411,7 @@ async function playDemo() {
   await sleep(1800);
   lampCmd("S0");
   adCmd("START_IDLE");
-  btn.disabled = false;
+  if (btn) btn.disabled = false;
   state.playing = false;
 }
 
@@ -412,19 +425,28 @@ function bind() {
       document.querySelectorAll(".dock-tab").forEach((x) => x.classList.remove("active"));
       document.querySelectorAll(".dock-panel").forEach((p) => p.classList.remove("active"));
       tab.classList.add("active");
-      $("panel-" + tab.dataset.panel).classList.add("active");
+      const panel = $("panel-" + tab.dataset.panel);
+      if (panel) panel.classList.add("active");
     });
   });
 
-  $("panel-com1").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cmd]");
-    if (b) lampCmd(b.dataset.cmd);
-  });
-  $("lampFull").addEventListener("change", () => {
-    state.lamp.full = $("lampFull").checked;
-  });
+  const panelCom1 = $("panel-com1");
+  if (panelCom1) {
+    panelCom1.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-cmd]");
+      if (b) lampCmd(b.dataset.cmd);
+    });
+  }
+  const lampFull = $("lampFull");
+  if (lampFull) {
+    lampFull.addEventListener("change", () => {
+      state.lamp.full = lampFull.checked;
+    });
+  }
   ["lx", "ly", "lw", "lh"].forEach((id) => {
-    $(id).addEventListener("input", () => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
       state.lamp.x = +$("lx").value;
       state.lamp.y = +$("ly").value;
       state.lamp.w = +$("lw").value;
@@ -432,38 +454,73 @@ function bind() {
     });
   });
 
-  $("addItem").addEventListener("click", () => {
-    const next = catalogEntry(CATALOG_IDS[state.items.length % CATALOG_IDS.length].id);
-    state.items.push(next);
-    state.idle = false;
-    setPort(3, "STOP_IDLE");
-    setPort(2, "LINE +" + next.name);
-    renderTicket();
-  });
-  $("clrPos").addEventListener("click", () => posCmd("CLR"));
-  $("sendPos").addEventListener("click", () => {
-    state.idle = false;
-    posCmd(JSON.stringify({ lines: state.items, total: totalSum() }));
-  });
+  const addItem = $("addItem");
+  if (addItem) {
+    addItem.addEventListener("click", () => {
+      const next = catalogEntry(CATALOG_IDS[state.items.length % CATALOG_IDS.length].id);
+      state.items.push(next);
+      state.idle = false;
+      setPort(3, "STOP_IDLE");
+      setPort(2, "LINE +" + next.name);
+      renderTicket();
+    });
+  }
+  const clrPos = $("clrPos");
+  if (clrPos) clrPos.addEventListener("click", () => posCmd("CLR"));
+  const sendPos = $("sendPos");
+  if (sendPos) {
+    sendPos.addEventListener("click", () => {
+      state.idle = false;
+      posCmd(JSON.stringify({ lines: state.items, total: totalSum() }));
+    });
+  }
 
-  $("panel-com3").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ad]");
-    if (b) adCmd(b.dataset.ad);
-  });
-  $("tickerInput").addEventListener("input", (e) => {
-    state.ads.ticker = e.target.value;
-    state.ads.tickerCustom = true;
-  });
+  const topStripe = $("topStripe");
+  if (topStripe) {
+    topStripe.addEventListener("click", () => {
+      const full = $("lampFull");
+      if (full) full.checked = false;
+      state.lamp.full = false;
+      state.lamp.x = 0;
+      state.lamp.y = 0;
+      state.lamp.w = 128;
+      state.lamp.h = 6;
+      ["lx", "ly", "lw", "lh"].forEach((id, index) => {
+        const el = $(id);
+        if (el) el.value = [0, 0, 128, 6][index];
+      });
+      lampCmd("S2");
+    });
+  }
 
-  $("cliForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const v = $("cliInput").value.trim();
-    if (!v) return;
-    sendCli($("cliPort").value, v);
-    $("cliInput").value = "";
-  });
-  $("playDemo").addEventListener("click", playDemo);
-  bindStudio();
+  const panelCom3 = $("panel-com3");
+  if (panelCom3) {
+    panelCom3.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ad]");
+      if (b) adCmd(b.dataset.ad);
+    });
+  }
+  const tickerInput = $("tickerInput");
+  if (tickerInput) {
+    tickerInput.addEventListener("input", (e) => {
+      state.ads.ticker = e.target.value;
+      state.ads.tickerCustom = true;
+    });
+  }
+
+  const cliForm = $("cliForm");
+  if (cliForm) {
+    cliForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = $("cliInput").value.trim();
+      if (!v) return;
+      sendCli($("cliPort").value, v);
+      $("cliInput").value = "";
+    });
+  }
+  const playBtn = $("playDemo");
+  if (playBtn) playBtn.addEventListener("click", playDemo);
+  if (typeof bindStudio === "function" && $("studioTabs")) bindStudio();
 }
 
 let lastBlink = 0;
@@ -473,8 +530,10 @@ function frame(t) {
     lastBlink = t;
   }
   compose();
-  renderGlass($("led"));
-  renderStudioPreview($("studioLed"));
+  const led = $("led");
+  if (led) renderGlass(led);
+  const studioLed = $("studioLed");
+  if (studioLed && typeof renderStudioPreview === "function") renderStudioPreview(studioLed);
   requestAnimationFrame(frame);
 }
 
@@ -492,7 +551,7 @@ function syncLangContent() {
   }
   renderTicket();
   renderPorts();
-  if (typeof renderStudioUI === "function") renderStudioUI();
+  if (typeof renderStudioUI === "function" && $("studioTabs")) renderStudioUI();
 }
 
 window.onLangChange = syncLangContent;
@@ -505,7 +564,7 @@ function init() {
   applyI18n();
   renderTicket();
   renderPorts();
-  renderStudioUI();
+  if (typeof renderStudioUI === "function" && $("studioTabs")) renderStudioUI();
   log("CDC ready · COM2 5x7 · ESPLED Studio 128x64");
   requestAnimationFrame(frame);
 }

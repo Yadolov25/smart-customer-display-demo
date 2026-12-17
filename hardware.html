@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Display</title>
+  <meta name="description" content="Smart Display — дисплей покупателя 128×64" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body data-title-key="titleHardware" data-meta-key="descHardware">
+  <header class="nav">
+        <a class="brand" href="index.html">
+      <img class="dkp-logo" src="assets/media/dkp-logo.png" alt="DKP" />
+      <span class="brand-name">Smart Display</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="index.html" data-i18n="navOverview">Об устройстве</a>
+      <a href="hardware.html" class="active" data-i18n="navHardware">Аппаратное исполнение</a>
+      <a href="demo.html" data-i18n="navDemo">Демо</a>
+      <a href="studio.html" data-i18n="navEditor">Графический редактор</a>
+    </nav>
+    <a class="nav-mail" href="mailto:it@datakrat.ru">it@datakrat.ru</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <a class="nav-cta" href="demo.html" data-i18n="navLive">Живой экран</a>
+  </header>
+
+  <main id="top">
+    <section class="page-hero hardware-hero">
+      <div class="page-hero-copy">
+        <p class="eyebrow" data-i18n="hwPageEyebrow">Устройство изнутри</p>
+        <h1 data-i18n="hwPageTitle">Аппаратное исполнение</h1>
+        <p class="lede" data-i18n="hwPageLede">Прозрачная матрица 128 × 64, контроллер ESP32-S3 и плата управления в едином корпусе. Устройство подключается к кассовому ПК по USB.</p>
+      </div>
+      <figure class="photo-card controller-card">
+        <img src="assets/media/controller.jpg" alt="Контроллер Smart Display" />
+        <figcaption data-i18n="hwControllerCaption">Контроллер Smart Display: плата управления с ESP32-S3, USB и интерфейсами для матрицы и питания</figcaption>
+      </figure>
+    </section>
+
+    <section class="section tight">
+      <div class="spec-strip hardware-specs">
+        <div class="spec-item"><span data-i18n="hwSpecMatrixLabel">Матрица</span><strong data-i18n="hwSpecMatrixVal">128 × 64, прозрачная MiniLED</strong></div>
+        <div class="spec-item"><span data-i18n="hwSpecMcuLabel">Контроллер</span><strong data-i18n="hwSpecMcuVal">ESP32-S3, USB CDC</strong></div>
+        <div class="spec-item"><span data-i18n="hwSpecPowerLabel">Питание</span><strong data-i18n="hwSpecPowerVal">12 В / 2 А</strong></div>
+        <div class="spec-item"><span data-i18n="hwSpecIoLabel">Интерфейсы</span><strong data-i18n="hwSpecIoVal">USB, miniLED output, 5 В output</strong></div>
+        <div class="spec-item"><span data-i18n="hwSpecMemLabel">Память</span><strong data-i18n="hwSpecMemVal">шрифты, изображения и сценарии</strong></div>
+        <div class="spec-item"><span data-i18n="hwSpecModesLabel">Режимы</span><strong data-i18n="hwSpecModesVal">3 в 1: лампа, чек, реклама</strong></div>
+      </div>
+    </section>
+
+    <section class="section board-section">
+      <div class="board-grid">
+        <figure class="photo-card board-card">
+          <img src="assets/media/controller-board.jpg" alt="Плата контроллера с обозначениями разъёмов" />
+          <figcaption data-i18n="hwBoardCaption">Точки подключения: выход miniLED 128 × 64, питание miniLED 5 В и вход 12 В / 2 А</figcaption>
+        </figure>
+        <div class="board-copy">
+          <p class="eyebrow" data-i18n="hwControllerTitle">Контроллер устройства</p>
+          <h2 data-i18n="hwDesignTitle">Конструкция</h2>
+          <p data-i18n="hwDesignText">Прозрачная матрица расположена на компактной подставке в прикассовой зоне. Контроллер размещается в основании, поэтому устройство занимает минимум места. Связь с кассовым ПК — по USB, питание — 12 В / 2 А.</p>
+          <ul class="feature-list">
+            <li data-i18n="hwDesignBullet1">Прозрачная матрица на подставке</li>
+            <li data-i18n="hwDesignBullet2">Контроллер и плата в основании</li>
+            <li data-i18n="hwDesignBullet3">USB-кабель для связи с кассовым ПК</li>
+            <li data-i18n="hwDesignBullet4">Питание 12 В / 2 А</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section concept-section">
+      <div class="concept-grid">
+        <div class="concept-copy">
+          <p class="eyebrow" data-i18n="hwConceptEyebrow">Форм-фактор</p>
+          <h2 data-i18n="hwConceptTitle">Компактное исполнение</h2>
+          <p data-i18n="hwConceptText">Настольное исполнение на компактной подставке. Прозрачная матрица позволяет видеть содержимое за экраном.</p>
+        </div>
+        <figure class="concept-card">
+          <img src="assets/media/display-epson.png" alt="Smart Display на компактной подставке" />
+          <figcaption data-i18n="hwConceptCaption">Smart Display на компактной подставке</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-brand">
+      <img class="footer-logo" src="assets/media/dkp-logo-dark.png" alt="DKP" />
+      <div>
+        <strong data-i18n="footerName">Smart-дисплей покупателя</strong>
+        <p data-i18n="footerText">Интерактивный макет: прозрачный экран и эмулятор ESPLED Studio Lite.</p>
+      </div>
+    </div>
+    <div class="footer-side">
+      <a class="footer-mail" href="mailto:it@datakrat.ru">it@datakrat.ru</a>
+      <p class="muted" data-i18n="footerNote">Демонстрация · не прошивка контроллера</p>
+    </div>
+  </footer>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

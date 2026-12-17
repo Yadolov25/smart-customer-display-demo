@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Display</title>
+  <meta name="description" content="Smart Display — дисплей покупателя 128×64" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="demo-page" data-title-key="titleDemo" data-meta-key="descDemo">
+  <header class="nav">
+    <a class="brand" href="index.html">
+      <img class="dkp-logo" src="assets/media/dkp-logo.png" alt="DKP" />
+      <span class="brand-name">Smart Display</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="index.html" data-i18n="navOverview">Об устройстве</a>
+      <a href="hardware.html" data-i18n="navHardware">Аппаратное исполнение</a>
+      <a href="demo.html" class="active" data-i18n="navDemo">Демо</a>
+      <a href="studio.html" data-i18n="navEditor">Графический редактор</a>
+    </nav>
+    <a class="nav-mail" href="mailto:it@datakrat.ru">it@datakrat.ru</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <a class="nav-cta" href="demo.html" data-i18n="navLive">Живой экран</a>
+  </header>
+
+  <main id="top" class="demo-main">
+    <section id="demo" class="demo-layout">
+      <div class="demo-visual-pane">
+        <div class="demo-visual-head">
+          <div>
+            <p class="eyebrow" data-i18n="demoPageEyebrow">Интерактивная демонстрация</p>
+            <h1 data-i18n="demoPageTitle">Демо функционала</h1>
+          </div>
+          <p class="demo-hint" data-i18n="demoHint">Начните с кнопки «Проиграть сценарий кассы»: реклама → чек → вызов старшего → реклама.</p>
+        </div>
+
+        <div class="store-stage demo-stage">
+          <p class="stage-label" data-i18n="stageLabel">Прикассовая зона · прозрачная матрица</p>
+          <div class="demo-device">
+            <img class="demo-device-img" src="assets/media/demo-device.png" alt="Smart Display — прозрачный дисплей на подставке" />
+            <canvas id="led" width="128" height="64" aria-label="Transparent display 128 by 64"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-side">
+        <div class="demo-side-top">
+          <span class="demo-side-badge">USB CDC ×3</span>
+          <span class="demo-side-note" data-i18n="demoLede">Незажжённые пиксели не рисуются — сквозь стекло видна плата. Горят только точки матрицы.</span>
+        </div>
+        <div class="port-status" id="portStatus"></div>
+
+        <div class="control-dock">
+          <div class="dock-tabs">
+            <button class="dock-tab active" data-panel="com1" data-i18n="tabLamp">COM1 · Лампа</button>
+            <button class="dock-tab" data-panel="com2" data-i18n="tabPos">COM2 · Чек</button>
+            <button class="dock-tab" data-panel="com3" data-i18n="tabAds">COM3 · Реклама</button>
+            <button class="dock-tab" data-panel="cli" data-i18n="tabProto">Протокол</button>
+          </div>
+
+          <div class="dock-panel active" id="panel-com1">
+            <p class="panel-note" data-i18n="lampNote">Текстово-бинарный протокол порта 1. Заливка перекрывает чек и рекламу в выбранной области.</p>
+            <div class="lamp-row">
+              <button class="lamp-cmd red" data-cmd="S2">S2 / RED_ON<span data-i18n="lampStop">стоп / ошибка</span></button>
+              <button class="lamp-cmd red" data-cmd="S3">S3 / RED_BLINK<span data-i18n="lampCall">вызов старшего</span></button>
+              <button class="lamp-cmd yellow" data-cmd="Y1">YELLOW_ON<span data-i18n="lampAttn">внимание</span></button>
+              <button class="lamp-cmd green" data-cmd="G1">GREEN_ON<span data-i18n="lampFree">касса свободна</span></button>
+              <button class="lamp-cmd" data-cmd="S0">S0 / OFF<span data-i18n="lampIdle">дежурный режим</span></button>
+            </div>
+            <div class="lamp-options">
+              <label class="check"><input type="checkbox" id="lampFull" checked /> <span data-i18n="fullScreen">Весь экран</span></label>
+              <div class="xywh" id="lampGeom">
+                <label>X <input type="number" id="lx" value="16" min="0" max="127" /></label>
+                <label>Y <input type="number" id="ly" value="16" min="0" max="63" /></label>
+                <label>W <input type="number" id="lw" value="64" min="1" max="128" /></label>
+                <label>H <input type="number" id="lh" value="32" min="1" max="64" /></label>
+              </div>
+              <div class="preset-row"><button class="btn tiny" type="button" id="topStripe" data-i18n="topStripe">Полоса 1/10 сверху</button></div>
+            </div>
+          </div>
+
+          <div class="dock-panel" id="panel-com2">
+            <div class="pos-split">
+              <div>
+                <p class="panel-note" data-i18n="posNote">JSON-пакет чека. Сканирование товара останавливает рекламу (STOP_IDLE).</p>
+                <div class="ticket" id="ticket"></div>
+                <div class="row-btns">
+                  <button class="btn ghost" id="addItem" data-i18n="addItem">+ товар</button>
+                  <button class="btn ghost" id="clrPos">CLR</button>
+                  <button class="btn primary" id="sendPos" data-i18n="sendJson">Отправить JSON</button>
+                </div>
+              </div>
+              <pre class="json" id="posJson"></pre>
+            </div>
+          </div>
+
+          <div class="dock-panel" id="panel-com3">
+            <p class="panel-note" data-i18n="adsNote">Медиа-плеер простоя. Баннеры и бегущая строка хранятся во Flash.</p>
+            <div class="row-btns">
+              <button class="btn primary" data-ad="SHOW_SLIDE:bananas">SHOW_SLIDE:bananas</button>
+              <button class="btn ghost" data-ad="START_IDLE">START_IDLE</button>
+              <button class="btn ghost" data-ad="STOP_IDLE">STOP_IDLE</button>
+            </div>
+            <label class="field"><span data-i18n="ticker">Бегущая строка</span>
+              <input id="tickerInput" value="АКЦИЯ ДНЯ! Бананы 69,90 ₽ вместо 99,90 ₽ · " />
+            </label>
+          </div>
+
+          <div class="dock-panel" id="panel-cli">
+            <div class="terminal">
+              <div class="term-head"><span>usb-cdc · COM1/2/3 · 115200 8N1</span></div>
+              <div class="term-log" id="termLog"></div>
+              <form class="term-input" id="cliForm">
+                <select id="cliPort">
+                  <option value="1">COM1</option>
+                  <option value="2">COM2</option>
+                  <option value="3">COM3</option>
+                </select>
+                <input id="cliInput" autocomplete="off" spellcheck="false" placeholder="S2" />
+                <button class="btn tiny" type="submit">Enter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <button class="btn primary full play" id="playDemo" data-i18n="playDemo">Проиграть сценарий кассы</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/font5x7.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

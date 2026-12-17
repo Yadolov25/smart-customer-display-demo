@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Display</title>
+  <meta name="description" content="Smart Display — дисплей покупателя 128×64" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600&family=Open+Sans:wght@400;600;700;800&family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body data-title-key="titleStudio" data-meta-key="descStudio">
+  <header class="nav">
+        <a class="brand" href="index.html">
+      <img class="dkp-logo" src="assets/media/dkp-logo.png" alt="DKP" />
+      <span class="brand-name">Smart Display</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="index.html" data-i18n="navOverview">Об устройстве</a>
+      <a href="hardware.html" data-i18n="navHardware">Аппаратное исполнение</a>
+      <a href="demo.html" data-i18n="navDemo">Демо</a>
+      <a href="studio.html" class="active" data-i18n="navEditor">Графический редактор</a>
+    </nav>
+    <a class="nav-mail" href="mailto:it@datakrat.ru">it@datakrat.ru</a>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+    <a class="nav-cta" href="demo.html" data-i18n="navLive">Живой экран</a>
+  </header>
+
+  <main id="top">
+    <section class="page-header">
+      <p class="eyebrow" data-i18n="studioPageEyebrow">Графический редактор</p>
+      <h1 data-i18n="studioPageTitle">Графический редактор ESPLED Studio Lite</h1>
+      <p class="lede" data-i18n="studioPageLede">ESPLED Studio Lite — эмулятор графического редактора для подготовки экранов, рекламных программ и разметки областей дисплея. Настройте проект и отправьте его на устройство.</p>
+    </section>
+
+    <section class="section tight">
+      <div class="section-head">
+        <h2 data-i18n="studioFeaturesTitle">Возможности редактора</h2>
+      </div>
+      <div class="cap-grid studio-cap-grid">
+        <div class="cap-card cap-card-wide">
+          <span class="cap-num">01</span>
+          <h3 data-i18n="studioFeature1Title">POS-терминал</h3>
+          <p data-i18n="studioFeature1Text">Задайте область вывода чека, выберите макет «Товары и итог» или «QR-код оплаты» и отправьте настройки на дисплей.</p>
+        </div>
+        <div class="cap-card cap-card-wide">
+          <span class="cap-num">02</span>
+          <h3 data-i18n="studioFeature2Title">Программа</h3>
+          <p data-i18n="studioFeature2Text">Соберите рекламный сценарий из слоёв: видео, изображения, горизонтальный и вертикальный текст. Настройте порядок показа и расписание.</p>
+        </div>
+        <div class="cap-card cap-card-wide">
+          <span class="cap-num">03</span>
+          <h3 data-i18n="studioFeature3Title">Тест экрана</h3>
+          <p data-i18n="studioFeature3Text">Проверьте цвета сигнальной лампы, её область и мигание, а также таблицу ASCII-команд.</p>
+        </div>
+        <div class="cap-card cap-card-wide">
+          <span class="cap-num">04</span>
+          <h3 data-i18n="studioFeature4Title">Устройство</h3>
+          <p data-i18n="studioFeature4Text">Считайте настройки, сохраните параметры в устройство или отправьте готовый проект на дисплей.</p>
+        </div>
+      </div>
+      <p class="hint-line" data-i18n="studioTip">Подсказка: переключайте вкладки и меняйте параметры — предпросмотр обновится сразу.</p>
+    </section>
+
+<section id="studio" class="section">
+      <div class="section-head">
+        <h2 data-i18n="studioTitle">ESPLED Studio</h2>
+        <p data-i18n="studioLede">Эмулятор ESPLED-Studio.exe: проект 128×64, слои, POS-терминал, программа рекламы и тест лампы.</p>
+      </div>
+
+      <div class="studio">
+        <div class="studio-title">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-i18n="studioWin">ESPLED Studio Lite · Project1.espled</span>
+          <span id="studioWinSize">128 × 64</span>
+        </div>
+        <div class="studio-tabs" id="studioTabs">
+          <button data-stab="home" data-i18n="home">Главная</button>
+          <button data-stab="device" data-i18n="device">Устройство</button>
+          <button class="on" data-stab="pos" data-i18n="posTab">POS-терминал</button>
+          <button data-stab="prog" data-i18n="program">Программа</button>
+          <button data-stab="test" data-i18n="screenTest">Тест экрана</button>
+        </div>
+
+        <div class="studio-ribbon" id="studioRibbon"></div>
+
+        <div class="studio-body">
+          <aside class="studio-tree">
+            <p data-i18n="studioTree">Экран</p>
+            <ul id="tree"></ul>
+          </aside>
+          <div class="studio-canvas-wrap">
+            <div class="studio-crumb" id="studioCrumb">Экран-128x64 / POS-терминал</div>
+            <div class="studio-preview">
+              <canvas id="studioLed" width="128" height="64"></canvas>
+              <span class="res" id="studioRes">128 × 64</span>
+            </div>
+          </div>
+          <aside class="studio-props" id="studioProps"></aside>
+        </div>
+        <div class="studio-foot" id="studioFoot"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-brand">
+      <img class="footer-logo" src="assets/media/dkp-logo-dark.png" alt="DKP" />
+      <div>
+        <strong data-i18n="footerName">Smart-дисплей покупателя</strong>
+        <p data-i18n="footerText">Интерактивный макет: прозрачный экран и эмулятор ESPLED Studio Lite.</p>
+      </div>
+    </div>
+    <div class="footer-side">
+      <a class="footer-mail" href="mailto:it@datakrat.ru">it@datakrat.ru</a>
+      <p class="muted" data-i18n="footerNote">Демонстрация · не прошивка контроллера</p>
+    </div>
+  </footer>
+  <script src="assets/font5x7.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/studio.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

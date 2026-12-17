@@ -4,3 +4,8 @@ desktop.ini
 *.log
 .env
 .env.*
+.tmp/
+docs/video/_playwright_tmp/
+docs/video/narration.mp3
+docs/video/screen.mp4
+docs/video/preview-*.mp4
